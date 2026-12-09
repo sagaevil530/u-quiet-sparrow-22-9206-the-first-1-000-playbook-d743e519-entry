@@ -26,7 +26,12 @@ ENTRY_TEXT = (
 )
 
 
+MAX_CHARS = 900
+
+
 def main() -> None:
+    if len(ENTRY_TEXT) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(ENTRY_TEXT)} chars, over the {MAX_CHARS} limit")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
